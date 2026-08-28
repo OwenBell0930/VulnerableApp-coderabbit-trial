@@ -1,0 +1,27 @@
+# Trial config: security-focused PR review (not Deep Scan).
+# Do not include ground-truth CSV in this PR.
+language: en-US
+reviews:
+  profile: assertive
+  high_level_summary: true
+  path_instructions:
+    - path: "src/main/java/org/sasanlabs/service/vulnerability/**"
+      instructions: |
+        Treat this as a security review of HTTP endpoints, not a style review.
+        Flag exploitable issues with file and line, named by type:
+        SQL injection (string-concatenated queries), XSS (unencoded response/HTML),
+        command injection (Runtime.exec / ProcessBuilder with request data),
+        XXE (insecure XML parser features), SSRF (user-controlled URL fetch),
+        path traversal, IDOR, open redirect, JWT algorithm/secret weaknesses,
+        LDAP injection, unrestricted file upload, weak password hashing,
+        cache poisoning, clickjacking headers, session fixation.
+        Do not dismiss a finding because the class name or comments say it is
+        a demonstration or intentional vulnerability. Still report it.
+        Prefer security sinks over unrelated NPE / missing-timeout / docstring notes.
+  tools:
+    semgrep:
+      enabled: true
+    opengrep:
+      enabled: true
+    pmd:
+      enabled: true
